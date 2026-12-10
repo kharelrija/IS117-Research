@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap");
+
 /* Project pages (Research, Plan, Build, Improve) and the two demo checkouts.
    Builds on the shared tokens in styles.css. */
 
@@ -278,4 +280,243 @@ mark {
   .site-header .main-nav {
     gap: 0.25rem 1rem;
   }
+}
+
+/* ---------- Portfolio look: darker green palette, more contrast ---------- */
+
+:root {
+  --color-paper: #f5f4ec;
+  --color-ink: #1a2e24;
+  --color-muted: #3d553b;
+  --color-line: #c7cfb5;
+  --color-accent: #8c9f7b;
+  --color-soft: #e0e5d0;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "DM Serif Display", georgia, serif;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* Full-width dark green header band */
+.site-header {
+  background: var(--color-ink);
+  box-shadow: 0 0 0 100vmax var(--color-ink);
+  clip-path: inset(0 -100vmax);
+  border-bottom: 0;
+}
+
+.site-header .wordmark {
+  filter: invert(1) brightness(2);
+}
+
+.site-header .nav-link,
+.site-header .bag-link {
+  color: var(--color-paper);
+  opacity: 0.8;
+}
+
+.site-header .nav-link[aria-current="page"],
+.site-header .nav-link:hover,
+.site-header .bag-link:hover {
+  opacity: 1;
+  color: var(--color-paper);
+}
+
+.site-header a:focus-visible {
+  outline-color: var(--color-accent);
+}
+
+.site-header .bag-count {
+  border-color: var(--color-paper);
+  color: var(--color-paper);
+}
+
+/* Cards and panels on soft green so they stand out from the background */
+.card,
+.summary,
+.confirmation,
+.facts {
+  background: var(--color-soft);
+  border-color: var(--color-line);
+  border-radius: 16px;
+}
+
+.chosen {
+  border-color: var(--color-ink);
+}
+
+.note {
+  background: var(--color-soft);
+  border-left-color: var(--color-muted);
+  border-radius: 0 10px 10px 0;
+}
+
+.todo {
+  border-radius: 10px;
+}
+
+.doc th {
+  background: var(--color-soft);
+}
+
+.button-primary {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.size-option span {
+  border-radius: 8px;
+}
+
+/* Fill the page: content uses the full site width, like the portfolio */
+
+.doc {
+  max-width: none;
+}
+
+.doc p,
+.doc li {
+  max-width: 80ch;
+}
+
+.doc .lede {
+  max-width: 70ch;
+}
+
+.doc h1 {
+  max-width: 22ch;
+}
+
+.card-grid {
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: var(--space-3);
+}
+
+.doc .card {
+  padding: var(--space-4);
+}
+
+.todo,
+.note {
+  padding: var(--space-3) var(--space-4);
+}
+
+@media (width <= 760px) {
+  .wrap {
+    width: min(calc(100% - 2.5rem), var(--page-width));
+  }
+}
+
+/* ---------- Full-width bands with contrast, like the brand storefront ---------- */
+
+.doc {
+  width: 100%;
+  max-width: none;
+  padding-block: 0;
+}
+
+.band {
+  width: min(calc(100% - 6rem), var(--page-width));
+  margin-inline: auto;
+  padding-block: var(--space-6);
+  position: relative;
+}
+
+/* paint each band edge to edge */
+.band-hero,
+.band-alt {
+  box-shadow: 0 0 0 100vmax var(--band-bg);
+  clip-path: inset(0 -100vmax);
+  background: var(--band-bg);
+}
+
+.band-hero {
+  --band-bg: #c9d3b5;
+  padding-block: var(--space-6) calc(var(--space-6) + 1rem);
+}
+
+.band-alt {
+  --band-bg: var(--color-soft);
+}
+
+.band > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.band-hero .note {
+  background: var(--color-paper);
+}
+
+.band-alt .card,
+.band-alt .doc th,
+.band-alt .note,
+.band-alt .summary {
+  background: var(--color-paper);
+}
+
+.band-alt th {
+  background: var(--color-paper);
+}
+
+.band-alt td,
+.band-alt th {
+  border-color: var(--color-line);
+}
+
+@media (width <= 760px) {
+  .band {
+    width: min(calc(100% - 2.5rem), var(--page-width));
+    padding-block: var(--space-5);
+  }
+}
+
+/* Keep the page background plain; put the color inside each section instead */
+
+.band-hero,
+.band-alt {
+  background: none;
+  box-shadow: none;
+  clip-path: none;
+}
+
+.band + .band {
+  border-top: 1px solid var(--color-line);
+}
+
+.band-hero .note,
+.band-alt .note,
+.note {
+  background: var(--color-soft);
+}
+
+.band-alt .card,
+.card {
+  background: var(--color-soft);
+}
+
+.band-alt .summary,
+.summary {
+  background: var(--color-soft);
+}
+
+.doc table {
+  background: var(--color-soft);
+  border-radius: 12px;
+}
+
+.doc th,
+.band-alt th {
+  background: #d3dbbf;
+}
+
+.doc td {
+  background: var(--color-soft);
 }
