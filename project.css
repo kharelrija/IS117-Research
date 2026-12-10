@@ -123,6 +123,14 @@
   max-width: 32rem;
 }
 
+.checkout .product-visual {
+  align-self: start;
+}
+
+.checkout .shirt-image.shirt-photo {
+  max-width: none;
+}
+
 .checkout h1 {
   font-size: clamp(2.6rem, 5vw, 4.4rem);
 }
